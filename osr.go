@@ -335,7 +335,7 @@ func (sr SpatialReference) TargetLinearUnits(target string) (string, float64) {
 func (sr SpatialReference) PrimeMeridian() (string, float64) {
 	var x *C.char
 	offset := C.OSRGetPrimeMeridian(sr.cval, &x)
-	defer C.free(unsafe.Pointer(x))
+	// The returned name points to GDAL's internal copy; the caller must not free it.
 	return C.GoString(x), float64(offset)
 }
 
